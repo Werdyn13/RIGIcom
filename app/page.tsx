@@ -2,6 +2,18 @@
 
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
+import { ContactSection } from "@/components/ContactSection";
+import { HowItWorksSection } from "@/components/HowItWorksSection";
+import { Footer } from "@/components/Footer";
+import {
+  PainPointsSection,
+  SolutionSection,
+  StatsSection,
+  AudienceSection,
+  PricingSection,
+  WhyUsSection,
+  CTASection,
+} from "@/components/LandingSections";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 32 },
@@ -14,7 +26,8 @@ const fadeUp = {
 
 export default function Home() {
   return (
-    <div className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-black text-white">
+    <>
+    <div className="snap-start relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-black text-white">
       {/* Grid background */}
       <div
         className="pointer-events-none absolute inset-0"
@@ -41,7 +54,7 @@ export default function Home() {
           className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-sm text-zinc-400 backdrop-blur-sm"
         >
           <span className="h-1.5 w-1.5 rounded-full bg-indigo-400 animate-pulse" />
-          Now in early access
+          Chytré řešení pro malé podnikatele
         </motion.div>
 
         {/* Heading */}
@@ -68,9 +81,9 @@ export default function Home() {
           variants={fadeUp}
           className="max-w-xl text-lg text-zinc-400"
         >
-          The next generation platform built for speed, scale, and style.
+          Pomáháme živnostníkům a rodinným firmám získat zpět jejich čas
           <br />
-          Everything you need, nothing you don&apos;t.
+          a budovat profesionální online prezentaci – jednoduše a dostupně.
         </motion.p>
 
         {/* CTA buttons */}
@@ -84,15 +97,17 @@ export default function Home() {
           <Button
             size="lg"
             className="rounded-full bg-indigo-600 px-8 text-white hover:bg-indigo-500"
+            asChild
           >
-            Get Started
+            <a>Vyzkoušet RIGICOM</a>
           </Button>
           <Button
             size="lg"
             variant="outline"
             className="rounded-full border-white/10 bg-white/5 px-8 text-white backdrop-blur-sm hover:bg-white/10"
+            asChild
           >
-            Learn More
+            <a>Zjistit více →</a>
           </Button>
         </motion.div>
       </main>
@@ -100,5 +115,16 @@ export default function Home() {
       {/* Bottom fade */}
       <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-32 bg-linear-to-t from-black to-transparent" />
     </div>
+    <PainPointsSection />
+    <SolutionSection />
+    <HowItWorksSection />
+    <StatsSection />
+    <AudienceSection />
+    <PricingSection />
+    <WhyUsSection />
+    <CTASection />
+    <ContactSection />
+    <Footer />
+    </>
   );
 }
