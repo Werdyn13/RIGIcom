@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform, AnimatePresence } from "motion/react";
 
@@ -47,12 +48,19 @@ export function Navbar() {
         <motion.a
           href="#"
           onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); }}
-          className="flex items-center gap-1.5 text-xl font-bold tracking-tight"
+          className="flex items-center"
           whileHover={{ scale: 1.04 }}
           whileTap={{ scale: 0.97 }}
         >
-          <span className="bg-linear-to-br from-white via-white to-zinc-400 bg-clip-text text-transparent">RIGI</span>
-          <span className="bg-linear-to-br from-indigo-400 via-violet-400 to-cyan-400 bg-clip-text text-transparent">com</span>
+          <Image
+            src="/RIGICOM-logo-transparent.png"
+            alt="RIGICOM"
+            width={120}
+            height={48}
+            priority
+            className="object-contain"
+            style={{ height: 48, width: "auto" }}
+          />
         </motion.a>
 
         {/* Desktop links */}

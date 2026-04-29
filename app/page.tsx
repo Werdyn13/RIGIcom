@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { ContactSection } from "@/components/ContactSection";
@@ -45,6 +46,24 @@ export default function Home() {
 
       {/* Content */}
       <main className="relative z-10 flex flex-col items-center gap-6 px-6 text-center">
+        {/* Logo */}
+        <motion.div
+          custom={-1}
+          initial="hidden"
+          animate="visible"
+          variants={fadeUp}
+        >
+          <Image
+            src="/RIGICOM-logo-transparent.png"
+            alt="RIGICOM logo"
+            width={240}
+            height={240}
+            priority
+            className="object-contain"
+            style={{ height: 160, width: "auto" }}
+          />
+        </motion.div>
+
         {/* Badge */}
         <motion.div
           custom={0}
